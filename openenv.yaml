@@ -1,0 +1,11 @@
+spec_version: 1
+name: customer_support_triage
+type: space
+runtime: fastapi
+app: server.app:app
+port: 8000
+tags:
+  - openenv
+  - customer-support
+  - reinforcement-learning
+description: Deterministic customer support triage workflow for agentic RL.

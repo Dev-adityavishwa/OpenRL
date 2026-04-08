@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "customer-support-triage-openenv"
+version = "0.1.0"
+description = "Customer support triage environment for OpenEnv"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openenv-core[all]>=0.2.3",
+    "pydantic>=2.11.0",
+    "fastapi>=0.116.0",
+    "uvicorn>=0.35.0",
+    "openai>=2.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+server = "server.app:main"
+
+[tool.setuptools]
+include-package-data = true
+packages = ["customer_support_triage", "server"]
+package-dir = { "customer_support_triage" = "customer_support_triage", "server" = "server" }
